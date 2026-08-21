@@ -1,0 +1,35 @@
+# Generated analysis results and figures
+04_Results/
+05_Figures/
+
+# Local source-data and map assets
+2023年地级/
+国界/
+九段线/
+标准地图/
+Standard_Map_Source/
+*.zip
+*.shp
+*.shx
+*.dbf
+*.prj
+*.cpg
+*.sbn
+*.sbx
+*.xml
+*.json
+
+# Python and local tooling
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ipynb_checkpoints/
+.inspect_origin/
+
+# Local environment and editor files
+.env
+.venv/
+venv/
+.idea/
+.vscode/

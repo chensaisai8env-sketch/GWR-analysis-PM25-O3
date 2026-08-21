@@ -1,0 +1,52 @@
+project:
+  name: china_o3_pm25_gwr_3_1
+  description: National seasonal O3-PM2.5 spatial-association analysis
+
+paths:
+  o3_root: G:/ChinaHigh/O3
+  pm25_root: G:/ChinaHigh/PM2.5
+  results_root: ../04_Results
+  figures_root: ../05_Figures
+  boundary_root: ./assets/boundaries
+  log_root: ../04_Results/Logs
+
+analysis:
+  years: [2019, 2021, 2023, 2025]
+  seasons:
+    spring: [3, 4, 5]
+    summer: [6, 7, 8]
+    autumn: [9, 10, 11]
+    winter: [1, 2, 12]
+  primary_spatial_unit: grid
+  seasonal_valid_day_fraction: 0.75
+  sensitivity_valid_day_fraction: 0.90
+  primary_model: PM25 ~ O3
+  reverse_model: O3 ~ PM25
+  add_meteorology_or_emissions: false
+  national_gwr_first: true
+  regional_comparison: postprocess_only
+  fallback_resolution_deg: 0.25
+  target_resolution_deg: 0.25
+
+spatial:
+  input_crs: EPSG:4326
+  analysis_crs: null
+  region_scheme: china_seven_regions
+  weights: queen
+  knn_k: 8
+
+gwr:
+  kernel_primary: adaptive_bisquare
+  kernels_sensitivity: [adaptive_gaussian, fixed_bisquare]
+  bandwidth_selection: AICc
+  fdr_method: benjamini_hochberg
+
+data:
+  source_read_only: true
+  write_to_source_forbidden: true
+  inspect_only_sample_files: true
+  o3_variable: null
+  pm25_variable: null
+  o3_unit: null
+  pm25_unit: null
+  missing_values: auto

@@ -1,0 +1,28 @@
+name: china-o3-pm25-gwr
+channels:
+  - conda-forge
+  - defaults
+dependencies:
+  - python=3.11
+  - numpy
+  - pandas
+  - scipy
+  - xarray
+  - netcdf4
+  - rasterio
+  - rioxarray
+  - geopandas
+  - shapely
+  - pyproj
+  - libpysal
+  - esda
+  - spreg
+  - mgwr
+  - statsmodels
+  - matplotlib
+  - seaborn
+  - tqdm
+  - pyyaml
+  - pyarrow
+  - openpyxl
+  - pip
